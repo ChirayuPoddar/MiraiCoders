@@ -1,0 +1,23 @@
+<%- include('../partials/header') %>
+<main class="auth-page">
+  <section class="auth-card wide">
+    <div class="auth-logo"><span class="brand-mark">M</span></div>
+    <h1>Create your account</h1>
+    <p>Admins can manage cohorts. Students get a live analytics workspace.</p>
+    <%- include('../partials/alerts') %>
+    <form action="/register" method="post" class="stack-form grid-form">
+      <label>Name <input name="name" required></label>
+      <label>Email <input type="email" name="email" required></label>
+      <label>Password <input type="password" name="password" minlength="6" required></label>
+      <label>Role <select name="role"><option>Student</option><option>Admin</option></select></label>
+      <label>USN <input name="usn" placeholder="1MI23CS001"></label>
+      <label>Branch <select name="branch"><option>CSE</option><option>ISE</option><option>ECE</option><option>AIML</option></select></label>
+      <label>Year <select name="year"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
+      <label>LeetCode <input name="leetcodeUsername" placeholder="leetcode_handle"></label>
+      <label>Codeforces <input name="codeforcesUsername" placeholder="cf_handle"></label>
+      <button class="primary-button span-2" type="submit">Create account</button>
+    </form>
+    <p class="auth-switch">Already registered? <a href="/login">Sign in</a></p>
+  </section>
+</main>
+<%- include('../partials/footer') %>

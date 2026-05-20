@@ -1,0 +1,16 @@
+<%- include('../partials/header') %>
+<%- include('../partials/navbar') %>
+<div class="app-shell">
+  <%- include('../partials/sidebar') %>
+  <main class="content narrow">
+    <div class="page-heading"><div><p>Admin panel</p><h1><%= admin ? 'Edit Admin' : 'Add Admin' %></h1></div></div>
+    <form class="panel stack-form grid-form" method="post" action="<%= admin ? `/admin/admins/${admin._id}?_method=PUT` : '/admin/admins' %>">
+      <label>Name <input name="name" required value="<%= admin?.name || '' %>"></label>
+      <label>Email <input type="email" name="email" required value="<%= admin?.email || '' %>"></label>
+      <label>Password <input type="password" name="password" placeholder="<%= admin ? 'Leave blank to keep current' : 'admin123' %>"></label>
+      <label class="inline"><input type="checkbox" name="isActive" <%= admin?.isActive !== false ? 'checked' : '' %>> Active account</label>
+      <button class="primary-button span-2" type="submit">Save Admin</button>
+    </form>
+  </main>
+</div>
+<%- include('../partials/footer') %>

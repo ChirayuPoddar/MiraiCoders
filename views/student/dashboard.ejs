@@ -1,0 +1,28 @@
+<%- include('../partials/header') %>
+<%- include('../partials/navbar') %>
+<div class="app-shell"><%- include('../partials/sidebar') %><main class="content">
+  <%- include('../partials/alerts') %>
+  <div class="page-heading"><div><p>Rank #<%= rank %> in college</p><h1>Hi, <%= profile.user?.name || user.name %></h1></div><div class="button-row"><form action="/student/sync" method="post"><button class="secondary-button">Sync now</button></form><a class="primary-button" href="/student/profile">Edit profile</a></div></div>
+  <p class="sync-note">
+    <span class="status-pill <%= profile.syncStatus?.leetcode?.source || 'none' %>">LeetCode <%= profile.syncStatus?.leetcode?.source || 'none' %></span>
+    <span class="status-pill <%= profile.syncStatus?.codeforces?.source || 'none' %>">Codeforces <%= profile.syncStatus?.codeforces?.source || 'none' %></span>
+    <% if (profile.lastSyncedAt) { %> Last synced <%= new Date(profile.lastSyncedAt).toLocaleString() %><% } %>
+    <% if (analytics.usingFallback) { %> Using cached/fallback data<% } %>
+  </p>
+  <section class="metric-grid">
+    <article class="metric-card"><span>LeetCode solved</span><strong><%= profile.leetcode.solved %></strong><em><%= profile.leetcode.easy %> easy · <%= profile.leetcode.medium %> medium · <%= profile.leetcode.hard %> hard</em></article>
+    <article class="metric-card"><span>CF rating</span><strong><%= profile.codeforces.rating %></strong><em>Max <%= profile.codeforces.maxRating %> · <%= profile.codeforces.rank %></em></article>
+    <article class="metric-card"><span>Current streak</span><strong><%= profile.streak %></strong><em><%= analytics.weeklySolved %> submissions this week</em></article>
+    <article class="metric-card"><span>Goal progress</span><strong><%= Math.min(100, Math.round((analytics.weeklySolved / profile.goals.weeklyProblems) * 100)) %>%</strong><em>Weekly target <%= profile.goals.weeklyProblems %></em></article>
+  </section>
+  <section class="grid-2">
+    <article class="panel"><h2>LeetCode solved</h2><canvas id="lcSolved" data-series='<%- JSON.stringify(analytics.leetcodeSolvedSeries) %>'></canvas></article>
+    <article class="panel"><h2>Codeforces solved</h2><canvas id="cfSolved" data-series='<%- JSON.stringify(analytics.codeforcesSolvedSeries) %>'></canvas></article>
+  </section>
+  <section class="grid-2">
+    <article class="panel"><h2>LeetCode rating</h2><canvas id="lcRating" data-series='<%- JSON.stringify(analytics.leetcodeRatingSeries) %>'></canvas></article>
+    <article class="panel"><h2>Codeforces rating</h2><canvas id="cfRating" data-series='<%- JSON.stringify(analytics.codeforcesRatingSeries) %>'></canvas></article>
+  </section>
+  <section class="grid-2"><article class="panel"><h2>Skill breakdown</h2><canvas id="skillRadar" data-skills='<%- JSON.stringify(analytics.skills) %>'></canvas></article><article class="panel"><h2>Top peers</h2><div class="rank-list"><% peers.filter(p => p.user).forEach(p => { %><a href="/student/compare?peer=<%= p._id %>"><b><%= p.user.name %></b><span>#<%= p.globalRank %> · <%= p.computedScore %></span></a><% }) %></div></article></section>
+</main></div>
+<%- include('../partials/footer') %>

@@ -1,0 +1,19 @@
+<%- include('../partials/header') %>
+<%- include('../partials/navbar') %>
+<div class="app-shell"><%- include('../partials/sidebar') %><main class="content narrow">
+  <div class="page-heading"><div><p>Admin controls</p><h1>Settings</h1></div></div>
+  <section class="panel settings-list">
+    <label><span>Dark mode</span><input type="checkbox" data-theme-toggle-checkbox></label>
+    <label><span>Auto sync APIs</span><input type="checkbox" checked></label>
+    <label><span>Faculty notifications</span><input type="checkbox" checked></label>
+    <label><span>Theme color</span><input type="color" value="#2563eb"></label>
+    <form action="/admin/sync-all" method="post" class="button-row">
+      <button class="secondary-button" name="campus" value="">Sync all</button>
+      <button class="secondary-button" name="campus" value="Rathinam">Sync Rathinam</button>
+      <button class="secondary-button" name="campus" value="Hi-Tech">Sync Hi-Tech</button>
+    </form>
+    <button class="secondary-button">Clear cache</button>
+    <button class="danger-button">Danger zone: deactivate stale accounts</button>
+  </section>
+</main></div>
+<%- include('../partials/footer') %>

@@ -1,0 +1,8 @@
+<%- include('../partials/header') %>
+<%- include('../partials/navbar') %>
+<div class="app-shell"><%- include('../partials/sidebar') %><main class="content">
+  <div class="page-heading"><div><p>Personal analytics</p><h1>Progress lab</h1></div></div>
+  <section class="grid-2"><article class="panel"><h2>Activity heatmap</h2><div class="heatmap"><% (analytics.heatmap || []).forEach(a => { %><span style="--level:<%= Math.min(5, a.count || 0) %>" title="<%= a.date %>: <%= a.count %> submissions"></span><% }) %></div><p class="sync-note">Built from LeetCode submission calendar. <% if (analytics.usingFallback) { %>Using cached/fallback data.<% } %></p></article><article class="panel"><h2>Difficulty mix</h2><canvas id="difficultyChart" data-values='[<%= profile.leetcode.easy %>,<%= profile.leetcode.medium %>,<%= profile.leetcode.hard %>]'></canvas></article></section>
+  <section class="grid-2"><article class="panel"><h2>LeetCode solved</h2><canvas id="lcSolved" data-series='<%- JSON.stringify(analytics.leetcodeSolvedSeries) %>'></canvas></article><article class="panel"><h2>Codeforces rating</h2><canvas id="cfRating" data-series='<%- JSON.stringify(analytics.codeforcesRatingSeries) %>'></canvas></article></section>
+</main></div>
+<%- include('../partials/footer') %>

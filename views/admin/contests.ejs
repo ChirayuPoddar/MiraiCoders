@@ -1,0 +1,8 @@
+<%- include('../partials/header') %>
+<%- include('../partials/navbar') %>
+<div class="app-shell"><%- include('../partials/sidebar') %><main class="content">
+  <div class="page-heading"><div><p>Participation, rankers, and trends</p><h1>Contest analytics</h1></div></div>
+  <section class="grid-2"><article class="panel"><h2>Upcoming contests</h2><div class="rank-list"><% upcoming.forEach(c => { %><span><b><%= c.name %></b><small><%= c.platform %> · <%= new Date(c.startTime).toLocaleDateString() %></small></span><% }) %><% if (!upcoming.length) { %><p>Contest API is unavailable right now.</p><% } %></div></article><article class="panel"><h2>Contest trend</h2><canvas id="contestTrend" data-chart='<%- JSON.stringify(trend || []) %>'></canvas></article></section>
+  <section class="panel"><h2>Recent contests</h2><table><thead><tr><th>Name</th><th>Platform</th><th>Date</th><th>Participants</th></tr></thead><tbody><% contests.forEach(c => { %><tr><td><%= c.name %></td><td><%= c.platform %></td><td><%= new Date(c.startTime).toLocaleDateString() %></td><td><%= c.participants?.length || 0 %></td></tr><% }) %></tbody></table></section>
+</main></div>
+<%- include('../partials/footer') %>

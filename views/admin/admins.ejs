@@ -1,0 +1,24 @@
+<%- include('../partials/header') %>
+<%- include('../partials/navbar') %>
+<div class="app-shell">
+  <%- include('../partials/sidebar') %>
+  <main class="content">
+    <%- include('../partials/alerts') %>
+    <div class="page-heading"><div><p>Admin management</p><h1>System Administrators</h1></div><a class="primary-button" href="/admin/admins/new">Add Admin</a></div>
+    <section class="student-grid">
+      <% admins.forEach((admin) => { %>
+        <article class="student-card">
+          <img src="<%= admin.avatar %>" alt=""><div><h3><%= admin.name %></h3><p><%= admin.email %></p></div>
+          <p class="sync-note">
+            <span class="status-pill <%= admin.isActive ? 'live' : 'none' %>"><%= admin.isActive ? 'Active' : 'Inactive' %></span>
+          </p>
+          <div class="card-actions">
+            <a class="ghost-button" href="/admin/admins/<%= admin._id %>/edit">Edit</a>
+            <form action="/admin/admins/<%= admin._id %>?_method=DELETE" method="post" data-confirm><button class="danger-button">Delete</button></form>
+          </div>
+        </article>
+      <% }) %>
+    </section>
+  </main>
+</div>
+<%- include('../partials/footer') %>

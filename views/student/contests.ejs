@@ -1,0 +1,8 @@
+<%- include('../partials/header') %>
+<%- include('../partials/navbar') %>
+<div class="app-shell"><%- include('../partials/sidebar') %><main class="content">
+  <div class="page-heading"><div><p>History and upcoming contests</p><h1>Contests</h1></div></div>
+  <section class="grid-2"><article class="panel"><h2>Upcoming</h2><div class="rank-list"><% upcoming.forEach(c => { %><span><b><%= c.name %></b><small><%= c.platform %> · <%= new Date(c.startTime).toLocaleString() %></small></span><% }) %></div></article><article class="panel"><h2>Rating movement</h2><canvas id="contestCompare" data-a='<%- JSON.stringify(profile.contestHistory || []) %>' data-b='[]'></canvas></article></section>
+  <section class="panel"><h2>Contest history</h2><table><thead><tr><th>Contest</th><th>Platform</th><th>Rank</th><th>Rating</th><th>Change</th></tr></thead><tbody><% (profile.contestHistory || []).forEach(c => { %><tr><td><%= c.name %></td><td><%= c.platform %></td><td><%= c.rank %></td><td><%= c.rating %></td><td class="<%= c.ratingChange >= 0 ? 'positive' : 'negative' %>"><%= c.ratingChange %></td></tr><% }) %></tbody></table></section>
+</main></div>
+<%- include('../partials/footer') %>

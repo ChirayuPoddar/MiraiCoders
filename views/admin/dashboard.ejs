@@ -1,0 +1,35 @@
+<%- include('../partials/header') %>
+<%- include('../partials/navbar') %>
+<div class="app-shell">
+  <%- include('../partials/sidebar') %>
+  <main class="content">
+    <%- include('../partials/alerts') %>
+    <div class="page-heading"><div><p>Admin overview</p><h1>College coding performance</h1></div><a class="primary-button" href="/admin/reports/export.csv">Export CSV</a></div>
+    <section class="metric-grid">
+      <article class="metric-card"><span>Total students</span><strong><%= metrics.totalStudents %></strong><em><%= metrics.weeklyGrowth %>% solved growth this week</em></article>
+      <article class="metric-card"><span>Avg LeetCode solved</span><strong><%= metrics.averageLeetCodeSolved %></strong><em>Across active handles</em></article>
+      <article class="metric-card"><span>Avg CF rating</span><strong><%= metrics.averageCodeforcesRating %></strong><em>Live or fallback synced</em></article>
+      <article class="metric-card"><span>Top campus</span><strong><%= metrics.topCampus %></strong><em>Highest avg solved problems</em></article>
+      <article class="metric-card"><span>Active students</span><strong><%= metrics.activeStudents %></strong><em><%= metrics.fallbackCount %> using cached/fallback data</em></article>
+    </section>
+    <section class="grid-2">
+      <article class="panel"><h2>Weekly trend</h2><canvas id="trendChart" data-chart='<%- JSON.stringify(metrics.trend) %>'></canvas></article>
+      <article class="panel"><h2>Branch analytics</h2><canvas id="branchChart" data-chart='<%- JSON.stringify(metrics.branchAnalytics) %>'></canvas></article>
+      <article class="panel"><h2>Campus analytics</h2><canvas id="campusChart" data-chart='<%- JSON.stringify(metrics.campusAnalytics) %>'></canvas></article>
+    </section>
+    <section class="panel">
+      <h2>College activity heatmap</h2>
+      <div class="heatmap">
+        <% (metrics.heatmap || []).forEach(a => { %>
+          <span style="--level:<%= Math.min(5, Math.ceil(a.count / Math.max(metrics.totalStudents / 2, 1))) %>" title="<%= a.date %>: <%= a.count %> total submissions"></span>
+        <% }) %>
+      </div>
+      <p class="sync-note">Combined activity across all students over the last 12 weeks.</p>
+    </section>
+    <section class="grid-2">
+      <article class="panel"><h2>Top performers</h2><div class="rank-list"><% metrics.topPerformers.forEach((p, i) => { %><a href="/admin/students/<%= p._id %>/edit"><b>#<%= i + 1 %> <%= p.user.name %></b><span><%= p.computedScore %> pts</span></a><% }) %></div></article>
+      <article class="panel"><h2>Most improved</h2><div class="rank-list"><% metrics.mostImproved.forEach((p) => { %><a href="/admin/students/<%= p._id %>/edit"><b><%= p.user.name %></b><span class="<%= p.improvement >= 0 ? 'positive' : 'negative' %>"><%= p.improvement >= 0 ? '+' : '' %><%= p.improvement %></span></a><% }) %></div></article>
+    </section>
+  </main>
+</div>
+<%- include('../partials/footer') %>

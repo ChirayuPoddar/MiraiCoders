@@ -1,0 +1,8 @@
+<%- include('../partials/header') %>
+<%- include('../partials/navbar') %>
+<div class="app-shell"><%- include('../partials/sidebar') %><main class="content">
+  <div class="page-heading"><div><p>Weekly and monthly reports</p><h1>Reports</h1></div><div class="button-row"><a class="secondary-button" href="/admin/reports/export.csv">Export CSV</a><button class="primary-button" id="printReport" type="button">Export PDF</button></div></div>
+  <section class="metric-grid"><article class="metric-card"><span>Summary</span><strong><%= report.rows.length %></strong><em><%= report.summary %></em></article><article class="metric-card"><span>Low activity</span><strong><%= report.rows.filter(r => r.streak < 4).length %></strong><em>Need faculty attention</em></article></section>
+  <section class="panel"><h2>Branch-wise summary</h2><table><thead><tr><th>Name</th><th>USN</th><th>Branch</th><th>Campus</th><th>LC</th><th>CF</th><th>Contests</th><th>Streak</th><th>Score</th><th>Source</th></tr></thead><tbody><% report.rows.forEach(r => { %><tr><td><%= r.name %></td><td><%= r.usn %></td><td><%= r.branch %></td><td><%= r.campus %></td><td><%= r.leetcodeSolved %></td><td><%= r.codeforcesRating %></td><td><%= r.contests %></td><td><%= r.streak %></td><td><%= r.score %></td><td><%= r.leetcodeSource %>/<%= r.codeforcesSource %></td></tr><% }) %></tbody></table></section>
+</main></div>
+<%- include('../partials/footer') %>

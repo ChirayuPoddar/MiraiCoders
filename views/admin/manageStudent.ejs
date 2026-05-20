@@ -1,0 +1,22 @@
+<%- include('../partials/header') %>
+<%- include('../partials/navbar') %>
+<div class="app-shell">
+  <%- include('../partials/sidebar') %>
+  <main class="content narrow">
+    <div class="page-heading"><div><p>Admin panel</p><h1><%= profile ? 'Edit student' : 'Add student' %></h1></div></div>
+    <form class="panel stack-form grid-form" method="post" action="<%= profile ? `/admin/students/${profile._id}?_method=PUT` : '/admin/students' %>">
+      <label>Name <input name="name" required value="<%= profile?.user?.name || '' %>"></label>
+      <label>Email <input type="email" name="email" required value="<%= profile?.user?.email || '' %>"></label>
+      <label>Password <input type="password" name="password" placeholder="<%= profile ? 'Leave blank to keep current' : 'student123' %>"></label>
+      <label>USN <input name="usn" required value="<%= profile?.usn || '' %>"></label>
+      <label>Branch <select name="branch"><% ['CSE','ISE','ECE','AIML'].forEach(b => { %><option <%= profile?.branch === b ? 'selected' : '' %>><%= b %></option><% }) %></select></label>
+      <label>Campus <select name="campus"><% ['Rathinam','Hi-Tech'].forEach(c => { %><option <%= profile?.campus === c ? 'selected' : '' %>><%= c %></option><% }) %></select></label>
+      <label>Year <select name="year"><% [1,2,3,4].forEach(y => { %><option <%= profile?.year === y ? 'selected' : '' %>><%= y %></option><% }) %></select></label>
+      <label>LeetCode <input name="leetcodeUsername" value="<%= profile?.leetcodeUsername || '' %>"></label>
+      <label>Codeforces <input name="codeforcesUsername" value="<%= profile?.codeforcesUsername || '' %>"></label>
+      <label class="inline"><input type="checkbox" name="isActive" <%= profile?.user?.isActive !== false ? 'checked' : '' %>> Active account</label>
+      <button class="primary-button span-2" type="submit">Save student</button>
+    </form>
+  </main>
+</div>
+<%- include('../partials/footer') %>

@@ -1,0 +1,35 @@
+<%- include('../partials/header') %>
+<%- include('../partials/navbar') %>
+<div class="app-shell">
+  <%- include('../partials/sidebar') %>
+  <main class="content">
+    <%- include('../partials/alerts') %>
+    <div class="page-heading"><div><p>Student management</p><h1>Directory</h1></div><a class="primary-button" href="/admin/students/new">Add student</a></div>
+    <form class="filter-bar" method="get">
+      <input name="q" value="<%= query.q || '' %>" placeholder="Search name, USN, handle">
+      <select name="branch"><option value="">All branches</option><% ['CSE','ISE','ECE','AIML'].forEach(b => { %><option <%= query.branch === b ? 'selected' : '' %>><%= b %></option><% }) %></select>
+      <select name="campus"><option value="">All campuses</option><% ['Rathinam','Hi-Tech'].forEach(c => { %><option <%= query.campus === c ? 'selected' : '' %>><%= c %></option><% }) %></select>
+      <select name="year"><option value="">All years</option><% [1,2,3,4].forEach(y => { %><option value="<%= y %>" <%= String(query.year) === String(y) ? 'selected' : '' %>><%= y %></option><% }) %></select>
+      <button class="secondary-button">Filter</button>
+    </form>
+    <section class="student-grid">
+      <% profiles.forEach((p) => { %>
+        <article class="student-card searchable" data-search="<%= `${p.user.name} ${p.usn} ${p.branch} ${p.leetcodeUsername} ${p.codeforcesUsername}`.toLowerCase() %>">
+          <img src="<%= p.user.avatar %>" alt=""><div><h3><%= p.user.name %></h3><p><%= p.usn %> · <%= p.branch %> · <%= p.campus %> · Year <%= p.year %></p></div>
+          <div class="mini-stats"><span><b><%= p.leetcode.solved %></b> LC</span><span><b><%= p.codeforces.rating %></b> CF</span><span><b><%= p.streak %></b> streak</span></div>
+          <p class="sync-note">
+            <span class="status-pill <%= p.syncStatus?.leetcode?.source || 'none' %>">LC <%= p.syncStatus?.leetcode?.source || 'none' %></span>
+            <span class="status-pill <%= p.syncStatus?.codeforces?.source || 'none' %>">CF <%= p.syncStatus?.codeforces?.source || 'none' %></span>
+            <% if (p.lastSyncedAt) { %> Synced <%= new Date(p.lastSyncedAt).toLocaleString() %><% } %>
+          </p>
+          <div class="card-actions">
+            <a class="ghost-button" href="/admin/students/<%= p._id %>/edit">Edit</a>
+            <form action="/admin/students/<%= p._id %>/sync" method="post"><button class="ghost-button">Sync</button></form>
+            <form action="/admin/students/<%= p._id %>?_method=DELETE" method="post" data-confirm><button class="danger-button">Delete</button></form>
+          </div>
+        </article>
+      <% }) %>
+    </section>
+  </main>
+</div>
+<%- include('../partials/footer') %>

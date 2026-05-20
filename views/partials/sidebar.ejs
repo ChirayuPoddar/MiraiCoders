@@ -1,0 +1,21 @@
+<aside class="sidebar">
+  <nav>
+    <% if (user?.role === 'Admin') { %>
+      <a class="<%= currentPath.includes('/admin/dashboard') ? 'active' : '' %>" href="/admin/dashboard">Dashboard</a>
+      <a class="<%= currentPath.includes('/students') ? 'active' : '' %>" href="/admin/students">Students</a>
+      <a class="<%= currentPath.includes('/leaderboard') ? 'active' : '' %>" href="/admin/leaderboard">Leaderboard</a>
+      <a class="<%= currentPath.includes('/compare') ? 'active' : '' %>" href="/admin/compare">Compare</a>
+      <a class="<%= currentPath.includes('/contests') ? 'active' : '' %>" href="/admin/contests">Contests</a>
+      <a class="<%= currentPath.includes('/reports') ? 'active' : '' %>" href="/admin/reports">Reports</a>
+      <a class="<%= currentPath.includes('/admins') ? 'active' : '' %>" href="/admin/admins">Admins</a>
+      <a class="<%= currentPath.includes('/settings') ? 'active' : '' %>" href="/admin/settings">Settings</a>
+    <% } else { %>
+      <a class="<%= currentPath.includes('/student/dashboard') ? 'active' : '' %>" href="/student/dashboard">Dashboard</a>
+      <a class="<%= currentPath.includes('/analytics') ? 'active' : '' %>" href="/student/analytics">Analytics</a>
+      <a class="<%= currentPath.includes('/contests') ? 'active' : '' %>" href="/student/contests">Contests</a>
+      <a class="<%= currentPath.includes('/compare') ? 'active' : '' %>" href="/student/compare">Compare</a>
+      <a class="<%= currentPath.includes('/profile') ? 'active' : '' %>" href="/student/profile">Profile</a>
+      <a class="<%= currentPath.includes('/settings') ? 'active' : '' %>" href="/student/settings">Settings</a>
+    <% } %>
+  </nav>
+</aside>

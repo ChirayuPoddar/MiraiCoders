@@ -1,0 +1,9 @@
+<%- include('../partials/header') %>
+<%- include('../partials/navbar') %>
+<div class="app-shell"><%- include('../partials/sidebar') %><main class="content">
+  <div class="page-heading"><div><p>Compare with peers</p><h1>Peer benchmark</h1></div></div>
+  <form class="filter-bar" method="get"><select name="peer"><% profiles.forEach(p => { %><option value="<%= p._id %>" <%= String(b._id) === String(p._id) ? 'selected' : '' %>><%= p.user.name %></option><% }) %></select><button class="secondary-button">Compare</button></form>
+  <section class="grid-2 compare-panels"><% [a,b].forEach(p => { %><article class="profile-summary"><img src="<%= p.user.avatar %>" alt=""><h2><%= p.user.name %></h2><p><%= p.branch %> · #<%= p.globalRank %></p><div class="mini-stats"><span><b><%= p.leetcode.solved %></b> LC</span><span><b><%= p.codeforces.rating %></b> CF</span><span><b><%= p.streak %></b> Streak</span></div></article><% }) %></section>
+  <section class="panel"><h2>Skill and platform comparison</h2><canvas id="compareRadar" data-a='<%- JSON.stringify(a) %>' data-b='<%- JSON.stringify(b) %>'></canvas></section>
+</main></div>
+<%- include('../partials/footer') %>

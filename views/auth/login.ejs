@@ -1,0 +1,21 @@
+<%- include('../partials/header') %>
+<main class="auth-page">
+  <section class="auth-card">
+    <div class="auth-logo"><span class="brand-mark">M</span></div>
+    <h1>Welcome back</h1>
+    <p>Track every problem, rating jump, and contest story from one college cockpit.</p>
+    <%- include('../partials/alerts') %>
+    <form action="/login" method="post" class="stack-form">
+      <label>Email <input type="email" name="email" required placeholder="admin@mirai.edu"></label>
+      <label>Password <input type="password" name="password" required placeholder="••••••••"></label>
+      <div class="role-toggle">
+        <label><input type="radio" name="role" value="Admin" checked> Admin</label>
+        <label><input type="radio" name="role" value="Student"> Student</label>
+      </div>
+      <label class="inline"><input type="checkbox" checked> Remember me</label>
+      <button class="primary-button" type="submit">Sign in</button>
+    </form>
+    <p class="auth-switch">New here? <a href="/register">Create an account</a></p>
+  </section>
+</main>
+<%- include('../partials/footer') %>

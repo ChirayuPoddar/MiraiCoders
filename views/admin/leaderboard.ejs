@@ -1,0 +1,16 @@
+<%- include('../partials/header') %>
+<%- include('../partials/navbar') %>
+<div class="app-shell"><%- include('../partials/sidebar') %><main class="content">
+  <div class="page-heading"><div><p>Global, branch, and campus rank</p><h1>Leaderboard</h1></div></div>
+  <form class="filter-bar" method="get">
+    <select name="branch"><option value="">All branches</option><% ['CSE','ISE','ECE','AIML'].forEach(b => { %><option <%= query.branch === b ? 'selected' : '' %>><%= b %></option><% }) %></select>
+    <select name="campus"><option value="">All campuses</option><% ['Rathinam','Hi-Tech'].forEach(c => { %><option <%= query.campus === c ? 'selected' : '' %>><%= c %></option><% }) %></select>
+    <button class="secondary-button">Rank</button>
+  </form>
+  <section class="leaderboard">
+    <% profiles.forEach((p, i) => { %>
+      <article class="leader-row <%= i < 3 ? 'podium' : '' %>"><span class="rank-medal">#<%= p.globalRank %></span><img src="<%= p.user.avatar %>" alt=""><div><h3><%= p.user.name %></h3><p><%= p.branch %> · <%= p.campus %> · CF <%= p.codeforces.rating %> · LC <%= p.leetcode.solved %> · Contests <%= p.codeforces.contests || 0 %></p></div><strong><%= p.computedScore %></strong><span class="status-pill <%= p.syncStatus?.leetcode?.source === 'fallback' || p.syncStatus?.codeforces?.source === 'fallback' ? 'fallback' : 'live' %>"><%= p.syncStatus?.leetcode?.source === 'fallback' || p.syncStatus?.codeforces?.source === 'fallback' ? 'cached' : 'live' %></span></article>
+    <% }) %>
+  </section>
+</main></div>
+<%- include('../partials/footer') %>

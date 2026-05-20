@@ -1,0 +1,13 @@
+<%- include('../partials/header') %>
+<%- include('../partials/navbar') %>
+<div class="app-shell"><%- include('../partials/sidebar') %><main class="content narrow">
+  <div class="page-heading"><div><p>Personal preferences</p><h1>Settings</h1></div></div>
+  <section class="panel settings-list">
+    <label><span>Dark mode</span><input type="checkbox" data-theme-toggle-checkbox></label>
+    <label><span>Contest reminders</span><input type="checkbox" checked></label>
+    <label><span>Weekly progress email</span><input type="checkbox" checked></label>
+    <label><span>Profile accent</span><input type="color" value="#7c3aed"></label>
+    <button class="secondary-button">Change password</button>
+  </section>
+</main></div>
+<%- include('../partials/footer') %>

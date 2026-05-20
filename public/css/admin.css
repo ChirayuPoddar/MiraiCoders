@@ -1,0 +1,21 @@
+.student-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.student-card { padding: 16px; display: grid; gap: 14px; }
+.student-card > img { width: 52px; height: 52px; }
+.mini-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.mini-stats span {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 9px;
+  background: var(--panel);
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+.mini-stats b { display: block; color: var(--text); font-size: 1rem; }
+.compare-panels { align-items: stretch; }
+.settings-list { display: grid; gap: 14px; }
+.settings-list label {
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}

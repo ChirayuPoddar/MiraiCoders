@@ -1,0 +1,15 @@
+<%- include('../partials/header') %>
+<%- include('../partials/navbar') %>
+<div class="app-shell"><%- include('../partials/sidebar') %><main class="content narrow">
+  <%- include('../partials/alerts') %>
+  <div class="profile-hero"><img src="<%= profile.user.avatar %>" alt=""><div><p><%= profile.usn %> · <%= profile.branch %> · Year <%= profile.year %></p><h1><%= profile.user.name %></h1></div></div>
+  <form class="panel stack-form grid-form" method="post" action="/student/profile?_method=PUT" data-handle-validation>
+    <label>LeetCode username <input name="leetcodeUsername" value="<%= profile.leetcodeUsername || '' %>"></label>
+    <label>Codeforces username <input name="codeforcesUsername" value="<%= profile.codeforcesUsername || '' %>"></label>
+    <p id="handleValidationStatus" class="sync-note span-2">Handles are validated live before save and synced again after save.</p>
+    <label>Weekly problem goal <input type="number" name="weeklyProblems" value="<%= profile.goals.weeklyProblems %>"></label>
+    <label>Target CF rating <input type="number" name="targetRating" value="<%= profile.goals.targetRating %>"></label>
+    <button class="primary-button span-2" type="submit">Save profile</button>
+  </form>
+</main></div>
+<%- include('../partials/footer') %>

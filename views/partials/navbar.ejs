@@ -1,0 +1,10 @@
+<header class="topbar">
+  <a class="brand" href="/dashboard"><span class="brand-mark">M</span><span>Mirai CodeTrack</span></a>
+  <div class="topbar-actions">
+    <button class="icon-button" data-theme-toggle title="Toggle dark mode">◐</button>
+    <% if (user) { %>
+      <span class="user-chip"><img src="<%= user.avatar || 'https://api.dicebear.com/9.x/initials/svg?seed=' + encodeURIComponent(user.name) %>" alt=""><%= user.name %></span>
+      <form action="/logout" method="post"><button class="ghost-button" type="submit">Logout</button></form>
+    <% } %>
+  </div>
+</header>
